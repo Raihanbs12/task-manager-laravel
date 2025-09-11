@@ -1,69 +1,61 @@
-<nav class="navbar navbar-expand-lg shadow-sm" 
-     style="background: linear-gradient(90deg, #0d1b2a, #1b263b);">
-    <div class="container">
-        
+{{-- Tambahkan AlpineJS di layout utama (app.blade.php) --}}
+<script src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js" defer></script>
+
+<nav class="shadow-sm" style="background: linear-gradient(90deg, #0d1b2a, #1b263b);">
+    <div class="container mx-auto px-4 flex items-center justify-between py-3">
+
         {{-- Profile Dropdown --}}
-        <li class="nav-item dropdown">
-            <a class="nav-link dropdown-toggle text-white fw-semibold px-3 d-flex align-items-center" 
-               href="#" role="button" data-bs-toggle="dropdown">
-               
+        <div class="relative" x-data="{ open: false }">
+            <button @click="open = !open" 
+                    class="flex items-center text-white font-semibold px-3 focus:outline-none">
                 {{-- Foto Profil --}}
                 @if(Auth::user()->profile_photo)
-                    <div style="position: relative; display:inline-block;">
-                        <img src="{{ asset('storage/' . Auth::user()->profile_photo) }}" 
-                             class="rounded-circle border border-3 border-info shadow-sm me-2"
-                             style="width: 55px; height: 55px; object-fit: cover;
-                                    box-shadow: 0px 0px 8px rgba(0, 191, 255, 0.7);">
-                    </div>
+                    <img src="{{ asset('storage/' . Auth::user()->profile_photo) }}" 
+                         class="w-12 h-12 rounded-full border-2 border-cyan-400 shadow-md object-cover mr-2">
                 @else
-                    <i class="bi bi-person-circle me-2" style="font-size: 2rem; color: #00bfff;"></i>
+                    <i class="lucide-user-circle text-cyan-400 w-10 h-10 mr-2"></i>
                 @endif
+                <span class="font-bold">{{ Auth::user()->name }}</span>
+                <i class="lucide-chevron-down ml-2"></i>
+            </button>
 
-                <span class="fw-bold">{{ Auth::user()->name }}</span>
-            </a>
-            <ul class="dropdown-menu dropdown-menu-end shadow">
+            {{-- Dropdown Menu --}}
+            <ul x-show="open" @click.outside="open = false"
+                x-transition
+                class="absolute right-0 mt-2 w-48 bg-white text-gray-700 rounded shadow-lg z-50 overflow-hidden">
                 <li>
-                    <a class="dropdown-item" href="{{ route('user.profile.edit') }}">
-                        <i class="bi bi-gear"></i> Edit Profil
+                    <a href="{{ route('user.profile.edit') }}" 
+                       class="block px-4 py-2 hover:bg-gray-100 flex items-center gap-2">
+                        <i class="lucide-settings w-4 h-4"></i> Edit Profil
                     </a>
                 </li>
                 <li>
                     <form method="POST" action="{{ route('logout') }}">
                         @csrf
-                        <button type="submit" class="dropdown-item">
-                            <i class="bi bi-box-arrow-right"></i> Logout
+                        <button type="submit" 
+                                class="w-full text-left px-4 py-2 hover:bg-gray-100 flex items-center gap-2">
+                            <i class="lucide-log-out w-4 h-4"></i> Logout
                         </button>
                     </form>
                 </li>
             </ul>
-        </li>
-
-        {{-- Toggle Button (Mobile) --}}
-        <button class="navbar-toggler bg-light ms-2" type="button" data-bs-toggle="collapse" 
-                data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" 
-                aria-label="Toggle navigation">
-            <span class="navbar-toggler-icon"></span>
-        </button>
+        </div>
 
         {{-- Navbar Links --}}
-        <div class="collapse navbar-collapse" id="navbarNav">
-            <ul class="navbar-nav ms-auto align-items-center">
-                <li class="nav-item">
-                    <a href="{{ route('user.dashboard') }}" 
-                       class="nav-link text-white fw-semibold px-3">
-                        <i class="bi bi-house-door-fill"></i> Dashboard
-                    </a>
-                </li>
-                <li class="nav-item">
-                    <a href="{{ route('user.dashboard') }}" 
-                       class="nav-link text-white fw-semibold px-3">
-                        <i class="bi bi-list-task"></i> Task Saya
-                    </a>
-                </li>
-            </ul>
+        <div class="hidden md:flex space-x-6">
+            <a href="{{ route('user.dashboard') }}" 
+               class="text-white font-semibold hover:text-cyan-400 flex items-center gap-1">
+                <i class="lucide-home w-5 h-5"></i> Dashboard
+            </a>
+            <a href="{{ route('user.dashboard') }}" 
+               class="text-white font-semibold hover:text-cyan-400 flex items-center gap-1">
+                <i class="lucide-list-checks w-5 h-5"></i> Task Saya
+            </a>
         </div>
+
+        {{-- Mobile Toggle (opsional, untuk buka menu di HP) --}}
+        <button class="md:hidden text-white">
+            <i class="lucide-menu w-6 h-6"></i>
+        </button>
     </div>
 </nav>
-
-{{-- Tambahkan Bootstrap Icons --}}
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">

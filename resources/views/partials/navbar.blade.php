@@ -1,68 +1,49 @@
-<nav class="navbar navbar-expand-lg shadow-sm" 
+<nav class="fixed w-full z-50 shadow-md" 
      style="background: linear-gradient(90deg, #000000, #ff8c00);">
-    <div class="container">
+    <div class="container mx-auto flex items-center justify-between px-6 py-4">
         {{-- Brand / Logo --}}
-        <a class="navbar-brand fw-bold text-white d-flex align-items-center" href="{{ url('/') }}">
-            <i class="bi bi-kanban-fill me-2 text-warning"></i> TaskManager🔥
+        <a href="{{ url('/') }}" 
+           class="flex items-center space-x-2 text-white font-bold text-lg tracking-wide hover:scale-105 transition-transform">
+            <i class="bi bi-kanban-fill text-yellow-400 text-xl"></i>
+            <span>TaskManager🔥</span>
         </a>
 
         {{-- Toggle Button Mobile --}}
-        <button class="navbar-toggler bg-light" type="button" data-bs-toggle="collapse" 
-                data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" 
-                aria-label="Toggle navigation">
-            <span class="navbar-toggler-icon"></span>
+        <button id="menu-btn" 
+                class="md:hidden text-white text-2xl focus:outline-none hover:text-yellow-400 transition">
+            <i class="bi bi-list"></i>
         </button>
 
         {{-- Navbar Links --}}
-        <div class="collapse navbar-collapse" id="navbarNav">
-            <ul class="navbar-nav ms-auto align-items-center">
-                <li class="nav-item">
-                    <a class="nav-link text-white fw-semibold px-3" href="{{ route('admin.dashboard') }}">
-                        <i class="bi bi-speedometer2 text-warning"></i> Dashboard
-                    </a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link text-white fw-semibold px-3" href="{{ route('projects.index') }}">
-                        <i class="bi bi-folder-fill text-warning"></i> Projects
-                    </a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link text-white fw-semibold px-3" href="{{ route('tasks.index') }}">
-                        <i class="bi bi-list-task text-warning"></i> Tasks
-                    </a>
-                </li>
-                
-                {{-- Tombol Logout --}}
-                <li class="nav-item ms-3">
-                    <form method="POST" action="{{ route('logout') }}">
-                        @csrf
-                        <button type="submit" class="btn btn-sm fw-bold text-white" 
-                                style="background-color: #ff4500; border: none;">
-                            <i class="bi bi-box-arrow-right"></i> Logout
-                        </button>
-                    </form>
-                </li>
-            </ul>
+        <div id="menu" class="hidden md:flex md:items-center space-x-6">
+            <a href="{{ route('admin.dashboard') }}" 
+               class="flex items-center space-x-1 text-white font-medium hover:text-yellow-400 transition">
+                <i class="bi bi-speedometer2 text-yellow-400"></i><span>Dashboard</span>
+            </a>
+            <a href="{{ route('projects.index') }}" 
+               class="flex items-center space-x-1 text-white font-medium hover:text-yellow-400 transition">
+                <i class="bi bi-folder-fill text-yellow-400"></i><span>Projects</span>
+            </a>
+            <a href="{{ route('tasks.index') }}" 
+               class="flex items-center space-x-1 text-white font-medium hover:text-yellow-400 transition">
+                <i class="bi bi-list-task text-yellow-400"></i><span>Tasks</span>
+            </a>
+
+            {{-- Tombol Logout --}}
+            <form method="POST" action="{{ route('logout') }}" class="ml-4">
+                @csrf
+                <button type="submit" 
+                        class="flex items-center bg-orange-600 hover:bg-orange-700 text-white font-semibold px-4 py-2 rounded-lg shadow transition">
+                    <i class="bi bi-box-arrow-right mr-1"></i> Logout
+                </button>
+            </form>
         </div>
     </div>
 </nav>
 
-{{-- Tambahkan Bootstrap Icons --}}
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
-
-<style>
-    /* Efek Hover */
-    .navbar-nav .nav-link {
-        transition: all 0.3s ease;
-    }
-    .navbar-nav .nav-link:hover {
-        color: #ffcc00 !important;
-        transform: translateY(-2px);
-    }
-    .navbar-brand {
-        transition: transform 0.3s ease;
-    }
-    .navbar-brand:hover {
-        transform: scale(1.05);
-    }
-</style>
+{{-- Script Toggle Mobile --}}
+<script>
+    document.getElementById("menu-btn").addEventListener("click", function() {
+        document.getElementById("menu").classList.toggle("hidden");
+    });
+</script>

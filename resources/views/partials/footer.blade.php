@@ -1,36 +1,26 @@
-<footer class="text-white mt-5" style="background-color: #111;">
-    <div class="container py-4">
-        <div class="row">
+<footer class="text-white mt-16 bg-[#111]">
+    <div class="container mx-auto px-6 py-10">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
             {{-- Kiri --}}
-            <div class="col-md-6 mb-3">
-                <h5 class="fw-bold text-warning">TaskManager🔥</h5>
-                <p class="text-light small">
+            <div>
+                <h5 class="font-bold text-yellow-400 text-lg">TaskManager🔥</h5>
+                <p class="text-gray-400 text-sm leading-relaxed mt-2">
                     Aplikasi manajemen project & task untuk Admin dan User.<br>
-                    TaskManager. Dibuat oleh Raihan & Gavin 🔥
+                    Dibuat oleh Raihan & Gavin 🔥
                 </p>
             </div>
 
             {{-- Kanan --}}
-            <div class="col-md-6 d-flex align-items-center justify-content-md-end">
-                <a href="#" class="text-white me-3"><i class="bi bi-facebook"></i></a>
-                <a href="#" class="text-white me-3"><i class="bi bi-twitter"></i></a>
-                <a href="#" class="text-white me-3"><i class="bi bi-github"></i></a>
-                <a href="#" class="text-white"><i class="bi bi-instagram"></i></a>
+            <div class="flex items-center md:justify-end space-x-6 text-xl">
+                <a href="#" class="text-gray-300 hover:text-orange-400 transition"><i class="bi bi-facebook"></i></a>
+                <a href="#" class="text-gray-300 hover:text-orange-400 transition"><i class="bi bi-twitter"></i></a>
+                <a href="#" class="text-gray-300 hover:text-orange-400 transition"><i class="bi bi-github"></i></a>
+                <a href="#" class="text-gray-300 hover:text-orange-400 transition"><i class="bi bi-instagram"></i></a>
             </div>
         </div>
-        <hr class="border-light">
-        <div class="text-center small text-muted">
+        <hr class="border-gray-700 my-6">
+        <div class="text-center text-xs text-gray-500">
             &copy; {{ date('Y') }} TaskManager. All Rights Reserved.
         </div>
     </div>
 </footer>
-
-{{-- Bootstrap Icons --}}
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
-
-<style>
-    footer a:hover {
-        color: #ff8c00 !important;
-    }
-</style>
-

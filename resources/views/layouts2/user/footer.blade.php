@@ -1,36 +1,27 @@
-<footer class="text-white mt-5 shadow-lg" style="background-color: #0d1b2a;">
-    <div class="container py-4">
-        <div class="row">
+<footer class="text-white mt-10 shadow-lg" style="background-color: #0d1b2a;">
+    <div class="container mx-auto px-6 py-6">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            
             {{-- Kiri --}}
-            <div class="col-md-6 mb-3">
-                <h5 class="fw-bold text-info">TaskManager</h5>
-                <p class="text-light small">
+            <div>
+                <h5 class="text-lg font-bold text-cyan-400">TaskManager</h5>
+                <p class="text-gray-300 text-sm mt-2">
                     Aplikasi manajemen project & task yang dirancang untuk mempermudah kolaborasi user.<br>
                     Task Manager | Anda nikmat kami puas ❤️
                 </p>
             </div>
 
             {{-- Kanan --}}
-            <div class="col-md-6 d-flex align-items-center justify-content-md-end">
-                <a href="#" class="text-white me-3"><i class="bi bi-facebook fs-5"></i></a>
-                <a href="#" class="text-white me-3"><i class="bi bi-twitter fs-5"></i></a>
-                <a href="#" class="text-white me-3"><i class="bi bi-github fs-5"></i></a>
-                <a href="#" class="text-white"><i class="bi bi-instagram fs-5"></i></a>
+            <div class="flex items-center justify-start md:justify-end space-x-4">
+                <a href="#" class="hover:text-cyan-400"><i class="lucide-facebook w-5 h-5"></i></a>
+                <a href="#" class="hover:text-cyan-400"><i class="lucide-twitter w-5 h-5"></i></a>
+                <a href="#" class="hover:text-cyan-400"><i class="lucide-github w-5 h-5"></i></a>
+                <a href="#" class="hover:text-cyan-400"><i class="lucide-instagram w-5 h-5"></i></a>
             </div>
         </div>
-        <hr class="border-light">
-        <div class="text-center small text-muted">
+        <hr class="border-gray-600 my-4">
+        <div class="text-center text-sm text-gray-400">
             &copy; {{ date('Y') }} TaskManager. All Rights Reserved.
         </div>
     </div>
 </footer>
-
-{{-- Bootstrap Icons --}}
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
-
-<style>
-    footer a:hover {
-        color: #0dcaf0 !important; /* biru neon saat hover */
-    }
-</style>
-

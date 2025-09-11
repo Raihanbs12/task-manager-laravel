@@ -1,61 +1,61 @@
 @extends('layouts2.user.app')
 
 @section('content')
-<div class="container">
-    <div class="card shadow-lg border-0">
-        <div class="card-header text-white fw-bold" 
-             style="background: linear-gradient(90deg, #0d1b2a, #1b263b);">
-            <h5 class="mb-0"><i class="bi bi-list-task"></i> Task Saya</h5>
+<div class="max-w-6xl mx-auto px-4 py-8">
+    <div class="bg-white rounded-2xl shadow-md overflow-hidden">
+        <div class="px-6 py-4 bg-gradient-to-r from-gray-900 to-gray-700">
+            <h5 class="text-lg font-bold text-white flex items-center gap-2">
+                <i class="bi bi-list-task"></i> Task Saya
+            </h5>
         </div>
-        <div class="card-body">
+
+        <div class="p-6">
             @if(session('success'))
-                <div class="alert alert-success shadow-sm">
+                <div class="mb-4 p-3 rounded-lg bg-green-100 text-green-700 shadow">
                     {{ session('success') }}
                 </div>
             @endif
 
-            <div class="table-responsive">
-                <table class="table table-hover align-middle">
-                    <thead class="text-white" 
-                           style="background: linear-gradient(90deg, #1b263b, #0a9396);">
+            <div class="overflow-x-auto">
+                <table class="w-full text-sm text-left border-collapse">
+                    <thead class="bg-gradient-to-r from-gray-700 to-teal-600 text-white">
                         <tr>
-                            <th>Judul</th>
-                            <th>Project</th>
-                            <th>Status</th>
-                            <th class="text-center">Aksi</th>
+                            <th class="px-4 py-3">Judul</th>
+                            <th class="px-4 py-3">Project</th>
+                            <th class="px-4 py-3">Status</th>
+                            <th class="px-4 py-3 text-center">Aksi</th>
                         </tr>
                     </thead>
-                    <tbody>
+                    <tbody class="divide-y divide-gray-200">
                         @forelse($tasks as $task)
-                            <tr>
-                                <td class="fw-bold text-dark">{{ $task->title }}</td>
-                                <td>
-                                    <span class="badge bg-dark">
+                            <tr class="hover:bg-gray-50">
+                                <td class="px-4 py-3 font-semibold text-gray-800">{{ $task->title }}</td>
+                                <td class="px-4 py-3">
+                                    <span class="px-2 py-1 text-xs rounded-full bg-gray-800 text-white">
                                         {{ $task->project->name ?? '-' }}
                                     </span>
                                 </td>
-                                <td>
+                                <td class="px-4 py-3">
                                     @if($task->status == 'pending')
-                                        <span class="badge bg-secondary">Pending</span>
+                                        <span class="px-2 py-1 text-xs rounded-full bg-gray-400 text-white">Pending</span>
                                     @elseif($task->status == 'in_progress')
-                                        <span class="badge bg-warning text-dark">In Progress</span>
+                                        <span class="px-2 py-1 text-xs rounded-full bg-yellow-400 text-gray-900">In Progress</span>
                                     @elseif($task->status == 'completed')
-                                        <span class="badge bg-success">Completed</span>
+                                        <span class="px-2 py-1 text-xs rounded-full bg-green-500 text-white">Completed</span>
                                     @else
-                                        <span class="badge bg-light text-dark">{{ $task->status }}</span>
+                                        <span class="px-2 py-1 text-xs rounded-full bg-gray-200 text-gray-800">{{ $task->status }}</span>
                                     @endif
                                 </td>
-                                <td class="text-center">
-                                    <a href="{{ route('user.tasks.edit', $task->id) }}" 
-                                       class="btn btn-sm fw-bold text-white shadow-sm"
-                                       style="background: linear-gradient(90deg, #0a9396, #1b263b);">
+                                <td class="px-4 py-3 text-center">
+                                    <a href="{{ route('user.tasks.edit', $task->id) }}"
+                                       class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-white text-sm font-medium bg-gradient-to-r from-teal-600 to-gray-700 shadow hover:opacity-90 transition">
                                         <i class="bi bi-pencil-square"></i> Update Status
                                     </a>
                                 </td>
                             </tr>
                         @empty
                             <tr>
-                                <td colspan="4" class="text-center text-muted">
+                                <td colspan="4" class="px-4 py-6 text-center text-gray-500">
                                     Belum ada task untukmu 🚀
                                 </td>
                             </tr>
