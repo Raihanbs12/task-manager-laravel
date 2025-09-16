@@ -63,3 +63,5 @@
 
                     <button type="submit"
                             class="w-full py-3 rounded-xl font-bold text-white shadow-md bg-gradient-to-r from-[#ff4d6d] to-[#ff758f] hover:from-[#ff758f] hover:to-[#ff4d6d] transform hover:-translate-y-1 transition">
+                        Submit
+                    </button>
